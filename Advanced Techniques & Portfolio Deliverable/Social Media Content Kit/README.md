@@ -1,36 +1,45 @@
 # ThreadPup — LinkedIn Social Media Kit (Option B)
 
-A polished, visually consistent set of **5 branded LinkedIn posts** for ThreadPup
-(custom dog-breed t-shirts), generated with the `option-b-social` pipeline via the
-KIE.ai nano-banana models.
+A week's worth of LinkedIn content for ThreadPup (custom dog-breed t-shirts):
+**5 posts, each covering a different aspect of the business**, in one consistent
+visual style. Generated with the `option-b` pipelines via KIE.ai `nano-banana-pro`.
+
+Each post is a **bundle of three pieces**, per the brief:
+
+1. **Short brand caption** (text) — in [`captions.md`](captions.md)
+2. **Relevant image / poster** — `post-0X-*.png`
+3. **One infographic** explaining that aspect — `infographic-0X-*.png`
 
 ## The finished 5-post kit
 
-| # | File | Eyebrow | Title | Angle |
-|---|------|---------|-------|-------|
-| 1 | `post-01-what-we-do.png` | WHAT WE DO | Tees made for your breed | What ThreadPup is |
-| 2 | `post-02-how-it-works.png` | THE PROCESS | How it works | Customize → checkout → ship |
-| 3 | `post-03-ai-automation.png` | SMART AUTOMATION | Run by smart automation | Hands-off fulfillment |
-| 4 | `post-04-cost-savings.png` | WHY IT'S LEAN | Lean by design | Print-on-demand economics |
-| 5 | `post-05-get-started.png` | GET STARTED | Dress your pup today | Call to action |
+| # | Aspect | Caption | Poster | Infographic |
+|---|--------|---------|--------|-------------|
+| 1 | **What we do** — what ThreadPup is | [captions.md](captions.md) | `post-01-what-we-do.png` | `infographic-01-what-we-do.png` |
+| 2 | **How it works** — customize → checkout → ship | [captions.md](captions.md) | `post-02-how-it-works.png` | `infographic-02-how-it-works.png` |
+| 3 | **Smart automation** — hands-off fulfillment | [captions.md](captions.md) | `post-03-ai-automation.png` | `infographic-03-ai-automation.png` |
+| 4 | **Lean by design** — print-on-demand economics | [captions.md](captions.md) | `post-04-cost-savings.png` | `infographic-04-cost-savings.png` |
+| 5 | **Get started** — call to action | [captions.md](captions.md) | `post-05-get-started.png` | `infographic-05-get-started.png` |
 
-All five share one visual system, so they read as a series.
+All 15 assets (5 posters + 5 infographics, plus the captions) share **one visual
+system** — the same cream/deep-blue/gold/sky palette, the same 3D-claymation hero
+puppy, the same wordmark and footer — so the week reads as a single cohesive series.
+Post 1 works as the carousel **cover** and post 5 as the closing **CTA**.
 
 ## How to regenerate
 
 ```bash
-# draft pass (fast model)
-npm run option-b
-
-# final pass (Pro model)
+# posters (5)
 npm run option-b -- --model nano-banana-pro
+
+# infographics (5) — companion pipeline, same STYLE block for consistency
+npm run option-b:info -- --model nano-banana-pro
 ```
 
-Output lands in `output-option-b/`. Drafts from the first pass are archived in
-`output-option-b/_drafts-nano-banana-2/` for comparison.
-
-Edit the `STYLE` and `POSTS` constants in
-[`scripts/option-b-social.ts`](../scripts/option-b-social.ts) to tune the kit.
+Both land in `output-option-b/`. Edit the `STYLE` + `POSTS` constants in
+[`scripts/option-b-social.ts`](../../scripts/option-b-social.ts) for the posters, and
+the `INFOGRAPHICS` constant in
+[`scripts/option-b-infographics.ts`](../../scripts/option-b-infographics.ts) for the
+infographics (its `STYLE` is copied from the poster script so the two stay in sync).
 
 ## Style settings that worked best
 

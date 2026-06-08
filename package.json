@@ -7,6 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "option-a": "node scripts/option-a-youtube.ts",
     "option-b": "node scripts/option-b-social.ts",
+    "option-b:info": "node scripts/option-b-infographics.ts",
     "batch": "node gen-section-infographics.mjs",
     "carousel": "node assemble-carousel.mjs",
     "carousel:threadpup": "node assemble-threadpup-carousel.mjs",
