@@ -13,7 +13,8 @@
 /carousel-education/
 /carousel-output/
 /assets/
-/references/
+/references/*
+!/references/color-palette.md
 
 # root diagram build artifacts (curated copies live in the deliverable folder)
 /threadpup-*.png

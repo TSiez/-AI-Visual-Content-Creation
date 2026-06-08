@@ -27,14 +27,25 @@ clarified the brief: the *journey* answers a marketing question, so it was refin
 into the focused, technical **order data-flow** diagram above. Kept here to show the
 thinking, per the exercise checklist.
 
-## Design system (shared across all diagrams)
+## Design system — ThreadPup brand palette (Method B: Color Palette Customization)
 
-- **Brand ink:** deep navy `#1b2a4a`; **accent:** coral `#ff6b4a` (title rules,
-  write-back / rollback paths).
-- **Functional color coding:** blue = customer-facing, green = backend/data,
-  orange = third-party APIs, purple = CI. Every diagram ships a legend.
+The diagrams are colored with the **client's brand palette** from
+[`references/color-palette.md`](../../references/color-palette.md), not generic
+defaults:
+
+| Brand role | Hex | Used in the diagrams for |
+|---|---|---|
+| Background | `#F4E8DA` cream | every diagram canvas |
+| **Primary** | `#1B4A82` deep blue | all titles, node text, outlines, badges, arrows |
+| **Accent** | `#F2C34F` gold | title rules + emphasis paths (write-back, rollback) |
+| **Secondary** | `#9FCBE8` sky blue | customer-facing nodes |
+
+- **Functional color coding, derived from the brand palette** (so it stays on-brand
+  while still distinguishing roles): sky blue = customer-facing, a deeper brand blue
+  = backend/data, gold = third-party APIs, pale gold = CI/awareness. Every diagram
+  ships a legend.
 - **Layout discipline:** generous node gaps so arrow labels sit *between* nodes
-  (never clipped behind them), single title rule, consistent node sizing.
+  (never clipped behind them), single gold title rule, consistent node sizing.
 
 ## Regenerate
 

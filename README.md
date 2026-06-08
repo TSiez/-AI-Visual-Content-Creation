@@ -30,7 +30,10 @@ visual here, and they fail in opposite places:
 - **Method B — Excalidraw, code-driven** ([`build-diagrams.mjs`](build-diagrams.mjs)).
   One canonical element array per diagram emits `.excalidraw` + `.svg` + `.png`.
   **Strength:** every label is real vector text — pixel-precise, never garbled,
-  trivially editable, and the three export formats can't drift apart.
+  trivially editable, and the three export formats can't drift apart. The diagrams
+  are also colored with the **client's brand palette** (cream / deep-blue / gold /
+  sky-blue, from [`references/color-palette.md`](references/color-palette.md)) rather
+  than generic defaults — *Color Palette Customization*.
 
 **So the method is chosen by what the artifact has to be true about:**
 

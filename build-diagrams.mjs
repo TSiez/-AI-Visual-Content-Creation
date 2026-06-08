@@ -5,18 +5,22 @@ import { Resvg } from '@resvg/resvg-js';
 import fs from 'node:fs';
 
 // ---------------------------------------------------------------- palette
-// ThreadPup brand: deep navy ink + warm coral accent, on white.
-const NAVY  = '#1b2a4a';
-const CORAL = '#ff6b4a';
-const GREY  = '#5c6b80';
-const ARROW = '#7a8699';
+// ThreadPup BRAND palette (see references/color-palette.md):
+//   primary  #1B4A82 deep blue   · accent #F2C34F gold · secondary #9FCBE8 sky · bg #F4E8DA cream
+// Method B "Color Palette Customization": diagrams use the client brand colors, not generic defaults.
+const CREAM = '#F4E8DA';   // background  (brand)
+const NAVY  = '#1B4A82';   // primary ink — titles, text, outlines, badges (brand primary)
+const CORAL = '#F2C34F';   // accent — title rules + emphasis paths (brand accent: gold)
+const GREY  = '#5A7BA0';   // muted brand-blue for secondary/descriptor text
+const ARROW = '#3E6FA8';   // mid brand-blue for connector arrows
 
-// Functional color coding (light fill / saturated stroke / readable text)
+// Functional color coding, derived entirely from the brand palette
+// (two brand blues + two brand golds) with deep-blue ink throughout.
 const C = {
-  blue:   { fill: '#a5d8ff', stroke: '#1971c2', text: '#0b3a66' }, // customer-facing / consideration
-  green:  { fill: '#b2f2bb', stroke: '#2f9e44', text: '#176b33' }, // backend / purchase
-  orange: { fill: '#ffd8a8', stroke: '#e8590c', text: '#9a4a06' }, // third-party / post-purchase
-  purple: { fill: '#d0bfff', stroke: '#7048e8', text: '#4a2fb0' }, // awareness
+  blue:   { fill: '#9FCBE8', stroke: '#1B4A82', text: '#123257' }, // customer-facing (brand secondary, sky)
+  green:  { fill: '#6FA8D6', stroke: '#1B4A82', text: '#0C2742' }, // backend / data  (deeper brand blue)
+  orange: { fill: '#F2C34F', stroke: '#B5841A', text: '#6E4304' }, // third-party API (brand accent, gold)
+  purple: { fill: '#F7DD93', stroke: '#B5841A', text: '#6E4304' }, // CI / awareness  (pale brand gold)
 };
 
 // ---------------------------------------------------------------- helpers
@@ -82,7 +86,7 @@ function flow(id, x, y, points, color, label, opts = {}) {
       width: bw, height: bh, backgroundColor: '#ffffff', fillStyle: 'solid',
       strokeColor: 'transparent', strokeWidth: 0, roundness: { type: 3 }, opacity: 95,
     });
-    els.push(ctext(id + '_lt', cx, cy, label, fs, opts.lc ?? '#3b4757', '600'));
+    els.push(ctext(id + '_lt', cx, cy, label, fs, opts.lc ?? NAVY, '600'));
   }
   return els;
 }
@@ -191,7 +195,7 @@ function arrowhead(a, b, color, size = 11) {
 function toSvg(elements, W, H) {
   let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" ` +
     `font-family="'Segoe UI',-apple-system,Helvetica,Arial,sans-serif">`;
-  s += `<rect width="${W}" height="${H}" fill="#ffffff"/>`;
+  s += `<rect width="${W}" height="${H}" fill="${CREAM}"/>`;
   for (const el of elements) {
     const op = (el.opacity ?? 100) / 100;
     const fill = el.backgroundColor && el.backgroundColor !== 'transparent' ? el.backgroundColor : 'none';
@@ -202,7 +206,7 @@ function toSvg(elements, W, H) {
       s += `<rect x="${el.x}" y="${el.y}" width="${el.width}" height="${el.height}" rx="${r}" ry="${r}" ` +
         `fill="${fill}" stroke="${stk}" stroke-width="${sw}" opacity="${op}"/>`;
       const cx = el.x + el.width / 2, cy = el.y + el.height / 2;
-      if (el.label?.text) s += mtext(el.label.text, cx, cy, el.label.fontSize ?? 18, el.label.strokeColor ?? '#1e1e1e');
+      if (el.label?.text) s += mtext(el.label.text, cx, cy, el.label.fontSize ?? 18, el.label.strokeColor ?? NAVY);
     } else if (el.type === 'ellipse') {
       s += `<ellipse cx="${el.x + el.width / 2}" cy="${el.y + el.height / 2}" rx="${el.width / 2}" ry="${el.height / 2}" ` +
         `fill="${fill}" stroke="${stk}" stroke-width="${sw}" opacity="${op}"/>`;
@@ -220,7 +224,7 @@ function toSvg(elements, W, H) {
       if (el.startArrowhead) s += arrowhead(pts[0], pts[1], stk);
     } else if (el.type === 'text') {
       s += mtext(el.text, el._cx ?? el.x, el._cy ?? (el.y + (el.fontSize ?? 16) * 0.5),
-        el.fontSize ?? 16, el.strokeColor ?? '#1e1e1e', el._anchor ?? 'middle', el._weight ?? '600');
+        el.fontSize ?? 16, el.strokeColor ?? NAVY, el._anchor ?? 'middle', el._weight ?? '600');
     }
   }
   return s + `</svg>`;
@@ -233,7 +237,7 @@ function toExcalidraw(elements) {
   for (const el of elements) {
     const base = {
       id: el.id, type: el.type, x: el.x, y: el.y, width: el.width ?? 0, height: el.height ?? 0,
-      angle: 0, strokeColor: el.strokeColor ?? '#1e1e1e',
+      angle: 0, strokeColor: el.strokeColor ?? NAVY,
       backgroundColor: el.backgroundColor ?? 'transparent', fillStyle: el.fillStyle ?? 'solid',
       strokeWidth: el.strokeWidth ?? 2, strokeStyle: el.strokeStyle ?? 'solid', roughness: 1,
       opacity: el.opacity ?? 100, groupIds: [], frameId: null, roundness: el.roundness ?? null,
@@ -259,7 +263,7 @@ function toExcalidraw(elements) {
   }
   return JSON.stringify({
     type: 'excalidraw', version: 2, source: 'https://excalidraw.com',
-    elements: out, appState: { gridSize: null, viewBackgroundColor: '#ffffff' }, files: {},
+    elements: out, appState: { gridSize: null, viewBackgroundColor: CREAM }, files: {},
   }, null, 2);
 }
 
@@ -310,7 +314,7 @@ function architecture() {
 
   // legend (bottom-right)
   const lx = 880, ly = 470, lw = 270, lh = 210;
-  push(rect('lg', lx, ly, lw, lh, {}, { fill: '#f8f9fb', stroke: NAVY, sw: 1.5 }));
+  push(rect('lg', lx, ly, lw, lh, {}, { fill: '#FFFFFF', stroke: NAVY, sw: 1.5 }));
   push(ctext('lgt', lx + 20, ly + 30, 'Legend', 18, NAVY, '800', 'start'));
   const rows = [
     [C.blue, 'Customer-facing'],
@@ -456,7 +460,7 @@ function pipeline() {
 
   // legend
   const lx = 60, ly = 430, lw = 300, lh = 210;
-  push(rect('lg', lx, ly, lw, lh, {}, { fill: '#f8f9fb', stroke: NAVY, sw: 1.5 }));
+  push(rect('lg', lx, ly, lw, lh, {}, { fill: '#FFFFFF', stroke: NAVY, sw: 1.5 }));
   push(ctext('lgt', lx + 20, ly + 30, 'Legend', 18, NAVY, '800', 'start'));
   const rows = [
     [C.blue,   'Source control'],
@@ -550,7 +554,7 @@ function dataflow() {
 
   // legend
   const lx = x0, ly = 720, lw = content, lh = 76;
-  push(rect('lg', lx, ly, lw, lh, {}, { fill: '#f8f9fb', stroke: NAVY, sw: 1.5 }));
+  push(rect('lg', lx, ly, lw, lh, {}, { fill: '#FFFFFF', stroke: NAVY, sw: 1.5 }));
   push(ctext('lgt', lx + 24, ly + 30, 'Legend', 16, NAVY, '800', 'start'));
   const rows = [
     [C.blue,   'Customer-facing'],
@@ -562,7 +566,7 @@ function dataflow() {
     push(rect('lgs' + i, rx, ly + 30, 24, 24, c));
     push(ctext('lgl' + i, rx + 34, ly + 42, label, 15, NAVY, '600', 'start'));
   });
-  push(ctext('lgnote', lx + lw - 24, ly + 42, 'coral = status write-back', 13, CORAL, '600', 'middle'));
+  push(ctext('lgnote', lx + lw - 24, ly + 42, 'gold = status write-back', 13, CORAL, '600', 'middle'));
 
   emit('threadpup-order-dataflow', E, W, H);
 }
