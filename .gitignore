@@ -1,0 +1,29 @@
+# secrets — never commit (repo is public)
+.env
+.env.*
+
+# deps
+/node_modules/
+
+# live generation targets (curated copies live in the deliverable folder)
+/output-option-a/
+/output-option-b/
+/output-option-a-bak/
+/generated/
+/carousel-education/
+/carousel-output/
+/assets/
+/references/
+
+# root diagram build artifacts (curated copies live in the deliverable folder)
+/threadpup-*.png
+/threadpup-*.svg
+/threadpup-*.excalidraw
+
+# intermediate experiment scripts (not part of the three scenarios)
+/gen-*.mjs
+/assemble-*.mjs
+
+# os
+Thumbs.db
+.DS_Store
